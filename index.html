@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>키오스크 SOS — 공공 무인민원발급기 사람연결 표준 데모</title>
+<meta name="description" content="공공 무인민원발급기에서 막힌 순간을 SOS 호출→AI 1차 가이드→화면연동 원격지원→본인 발급으로 잇는 클로즈드루프 디지털 안전망 프로토타입">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e2c47'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23dc2626'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-size='9' font-weight='900' fill='%23fff' font-family='sans-serif'%3ESOS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand-row">
+      <span class="logo">키오스크 SOS</span>
+      <h1>공공 무인민원발급기 '사람연결(SOS)' 표준 — 클로즈드루프 시연</h1>
+    </div>
+    <div class="badges">
+      <span class="badge">국민생각함 정책 아이디어 공모전 실증 프로토타입</span>
+      <span class="badge">SOS 호출 → AI 1차 가이드 → 화면연동 → 본인 발급</span>
+      <span class="badge warn">⚠ 시연용 데모 (상담원·통계 모두 가상)</span>
+    </div>
+    <p class="tagline">
+      현행 음성안내·보조인력 의무(지능정보화 기본법 §46의2)는 '정보 제공·사람 호출'에 그칩니다.
+      본 데모는 막힌 화면 그 자체를 상담원이 함께 보며 단계까지 끝내는 <b>화면연동 클로즈드루프</b>가
+      어떻게 작동하는지 — 그리고 본인확인 단계에서 연동이 <b>자동 차단</b>되는 가드레일까지 — 직접 체험하게 합니다.
+    </p>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi-card"><b id="kpi-complete">-</b><span>핵심 KPI · 막힘 세션 완료율</span></div>
+  <div class="kpi-card"><b id="kpi-sos">-</b><span>ⓐ SOS 호출 대비 현장 해결률</span></div>
+  <div class="kpi-card"><b id="kpi-ai">-</b><span>ⓑ AI 가이드 자체해결 비율</span></div>
+  <div class="kpi-card"><b id="kpi-revisit">-</b><span>ⓒ 창구 재방문 절감 (시범 표본)</span></div>
+</div>
+
+<main>
+  <div id="timeline"></div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>무인민원발급기 화면 (이용자)</h2>
+        <span class="ph-sub">시나리오: 주민등록등본 발급 중 '수수료 면제' 화면에서 막힘</span>
+      </div>
+      <div class="kiosk-frame">
+        <div id="kiosk-screen"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>지원 채널 (AI 가이드 · 상담원)</h2>
+        <span class="ph-sub">110 콜센터 · 디지털배움터 연계</span>
+      </div>
+      <div id="support-body"></div>
+    </div>
+  </div>
+
+  <section class="method">
+    <h2>제도 설계 — 제안서 정의 그대로 구현</h2>
+    <div class="method-grid">
+      <div class="method-card">
+        <h3>① 일방향 안내 vs 클로즈드루프</h3>
+        <p>현행 의무는 보조인력 배치 '또는' 음성안내 중 택일 구조의 일방향 안내입니다.
+        본안은 SOS → AI 1차(저비용 필터) → 상담원 화면연동 → 그 자리 마무리의
+        <b>닫힌 회로</b>로, '막히면 포기·창구 재방문' 공백을 직접 메웁니다.</p>
+      </div>
+      <div class="method-card">
+        <h3>② 가드레일 (체험 가능)</h3>
+        <ul>
+          <li>화면 미러링이 아닌 <b>안내용 가이드 오버레이</b></li>
+          <li>1건 단위 명시동의 — 동의 화면에서 직접 확인</li>
+          <li><b>본인확인·발급 단계 연동 자동차단</b> — 데모 4단계에서 체험</li>
+          <li>세션 로그 비식별·미보관, 개인정보 영향평가(PIA)</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h3>③ 추진 경로</h3>
+        <ul>
+          <li>1단계: 행안부 소관 공공기기 한정, KIOSK 표준규격 개정</li>
+          <li>인력: 110·지자체 콜센터·디지털배움터 도우미 한시 연계 (신규 채용 없음)</li>
+          <li>기존 기기: SW 업데이트·외장모듈 단계 적용</li>
+          <li>민간 키오스크: 동일 표준 인센티브 자율 확산</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p><b>키오스크 SOS 프로토타입</b> — 2026 국민생각함 정책 아이디어 공모전 (성인일반부) 제안 「공공 무인민원발급기 사람연결(SOS) 표준 의무화」의 실증 가능성 시연용.</p>
+    <p>근거(실서비스 기준): 지능정보화 기본법 제46조의2 · 행정안전부 KIOSK 표준규격 · 정부민원안내콜센터(국민콜 110) · 디지털배움터.</p>
+    <p>본 화면의 상담원·세션 통계는 <b>시연용 가상 데이터</b>입니다. 실서비스 전환 시 WebRTC 기반 화면연동·상담 라우팅으로 동일 흐름이 작동합니다.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
